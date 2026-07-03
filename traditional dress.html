@@ -1,0 +1,168 @@
+<html>
+<head>
+<title>tradisional dress</title>
+ <link rel="stylesheet" type="text/css"
+        href="style.css">
+
+        <style>
+        .gallery {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 80px;
+    flex-wrap: wrap;
+    margin-top: 40px;
+}
+
+.image-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.image-container img {
+    width: 300px;
+    height: 300px;
+    cursor: pointer;
+}
+
+.info {
+    display: none;
+    text-align: center;
+    margin-top: 20px;
+}
+
+
+</style>
+</head>
+
+<body>
+
+
+<div class="menu-btn" onclick="openMenu()">☰</div>
+
+
+<div id="topMenu" class="top-menu">
+
+<div class="close-btn" onclick="closeMenu()">✕</div>
+
+<a href="index.html">Home</a>
+<a href="history.html">History</a>
+<a href="cultural.html">Cultural</a>
+<a href="language.html">Language</a>
+<a href="festival.html">Festival</a>
+<a href="traditional dress.html">Traditional Dress</a>
+<a href="food.html">Food</a>
+<a href="unique place.html">Unique Place</a>
+<a href="sport.html">Sport</a>
+<a href="indian museum.html">Indian Museum</a>
+
+</div>
+
+
+
+
+<div class="gallery">
+
+    <div class="image-container">
+        <img src=icon G.png" width="300" height="300"
+             onclick="toggleView(this)">
+
+    <div class="info">
+    <p><a href="SAREE.html">SAREE</a>
+    <br><br><br>
+
+    <a href="HALF SAREE & LEHENGA CHOLI.html">
+        HALF SAREE & LEHENGA CHOLI
+    </a>
+    <br><br><br>
+
+    <a href="SALWAR KAMEEZ & CHURIDAR.html">
+        SALWAR KAMEEZ & CHURIDAR
+    </a>
+</p>
+
+        </div>
+    </div>
+
+    <div class="image-container">
+        <img src="icon B.png" width="300" height="300"
+             onclick="toggleView(this)">
+
+        <div class="info">
+        <p><a href="DHOTI.html">DHOTI</a>
+        <br><br><br>
+    
+
+       <a href="KURTA.html">KURTA</a>
+       <br><br><br>
+    
+
+       <a href="NEHRU JACKET.html">NEHRU JACKET</a>
+       </p>
+        </div>
+    </div>
+
+    
+
+</div>
+
+
+<script>
+function toggleView(clickedImage) {
+
+    const clickedContainer = clickedImage.parentElement;
+    const clickedInfo = clickedContainer.querySelector(".info");
+
+    const isOpen = clickedInfo.style.display === "block";
+
+    const allContainers = document.querySelectorAll(".image-container");
+    const backBtn = document.getElementById("backBtn");
+
+   
+    allContainers.forEach(container => {
+        container.style.display = "flex";
+        container.querySelector(".info").style.display = "none";
+    });
+
+  
+    if (isOpen) {
+        backBtn.style.display = "none";
+        return;
+    }
+
+   
+    allContainers.forEach(container => {
+        if (container !== clickedContainer) {
+            container.style.display = "none";
+        }
+    });
+
+    clickedInfo.style.display = "block";
+    backBtn.style.display = "block";
+}
+
+function showAll() {
+
+    const allContainers = document.querySelectorAll(".image-container");
+
+    allContainers.forEach(container => {
+        container.style.display = "flex";
+        container.querySelector(".info").style.display = "none";
+    });
+
+    document.getElementById("backBtn").style.display = "none";
+}
+
+function openMenu() {
+    document.getElementById("topMenu").classList.add("show");
+}
+
+function closeMenu() {
+    document.getElementById("topMenu").classList.remove("show");
+}
+
+</script>
+
+</body>
+</html>
